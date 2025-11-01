@@ -1,0 +1,168 @@
+/* 🌌 GENERAL LAYOUT */
+body {
+  font-family: 'Space Mono', monospace;
+  background-color: #0d0d1a;
+  color: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* 🎮 GAME CONTAINER */
+#game-container {
+  width: 95%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 1rem;
+  background-color: #1a1a2e;
+  position: relative;
+}
+
+/* 🪐 CANVAS STYLING */
+#game-canvas {
+  display: block;
+  border: 2px solid #00ffff;
+  border-radius: 8px;
+  background-color: black;
+  cursor: crosshair;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+}
+
+/* ⚡ CONTROL BUTTONS */
+.control-button {
+  background-color: #00ffff;
+  color: #1a1a2e;
+  font-weight: bold;
+  box-shadow: 0 0 10px #00ffff;
+  transition: all 0.15s ease-in-out;
+}
+
+.control-button:hover {
+  background-color: #00e6e6;
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px #00ffff;
+}
+
+.control-button:active {
+  transform: translateY(0);
+}
+
+/* 🧠 GAME INFO */
+.game-info {
+  font-size: 1.1rem;
+  color: #00ffff;
+}
+
+/* 💬 GAME MESSAGE (center popup) */
+#game-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px 40px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 3px solid #ff00ff;
+  color: #ff00ff;
+  font-size: 2.5rem;
+  font-weight: bold;
+  border-radius: 10px;
+  box-shadow: 0 0 30px #ff00ff;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+  text-shadow: 0 0 10px #ff00ff;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 📱 MOBILE BUTTONS */
+.mobile-btn,
+.mobile-btn-lg {
+  background-color: #555;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.05s ease-in-out;
+  user-select: none;
+  min-width: 40px;
+  min-height: 40px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-btn:active,
+.mobile-btn-lg:active {
+  transform: translateY(3px);
+  box-shadow: 0 0px 0 #333;
+}
+
+/* 🎮 D-PAD LAYOUT */
+.dpad-group {
+  display: grid;
+  grid-template-areas:
+    ". up ."
+    "left . right";
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  width: min(35vw, 120px);
+  height: min(23vw, 80px);
+}
+
+#touch-thrust { grid-area: up; }
+#touch-left { grid-area: left; }
+#touch-right { grid-area: right; }
+
+/* 🚀 ACTION BUTTONS */
+#action-buttons {
+  display: flex;
+  align-items: center;
+  gap: min(4vw, 1.5rem);
+}
+
+#touch-fire {
+  background-color: #cc2255;
+  box-shadow: 0 4px 0 #990033;
+  width: min(18vw, 65px);
+  height: min(18vw, 65px);
+  border-radius: 50%;
+  font-size: min(4vw, 1.2rem);
+}
+
+#touch-hyperspace {
+  background-color: #4444ff;
+  box-shadow: 0 4px 0 #2222aa;
+  width: min(14vw, 55px);
+  height: min(14vw, 55px);
+  border-radius: 50%;
+  font-size: min(3vw, 0.75rem);
+}
+
+/* 🌠 RESPONSIVE FIXES */
+@media (max-width: 768px) {
+  #controls {
+    display: none !important;
+  }
+  #game-canvas {
+    border-width: 1.5px;
+  }
+  #game-message {
+    font-size: 1.8rem;
+    padding: 15px 30px;
+  }
+}

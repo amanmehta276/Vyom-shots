@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade Asteroids Game</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="game-container">
+    <!-- Game Message -->
+    <div id="game-message" class="hidden"></div>
+
+    <!-- Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Mobile Controls -->
+    <div id="mobile-controls" class="md:hidden fixed bottom-0 left-0 right-0 p-4 flex justify-between z-20 pointer-events-none">
+      <!-- D-Pad -->
+      <div class="dpad-group pointer-events-auto">
+        <button id="touch-thrust" class="mobile-btn">▲</button>
+        <button id="touch-left" class="mobile-btn">◀</button>
+        <button id="touch-right" class="mobile-btn">▶</button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div id="action-buttons" class="pointer-events-auto">
+        <button id="touch-hyperspace" class="mobile-btn">JUMP</button>
+        <button id="touch-fire" class="mobile-btn-lg">FIRE</button>
+      </div>
+    </div>
+
+    <!-- Desktop Controls -->
+    <div id="controls" class="w-full flex flex-col md:flex-row justify-center items-center gap-4 p-2 bg-[#0d0d1a] rounded-b-lg hidden md:flex">
+      <div class="text-center font-bold">
+        <div class="game-info mb-2">Controls:</div>
+        <div class="text-xs sm:text-sm">
+          Move: <strong>W / ↑</strong> | Rotate: <strong>A / D or ← / →</strong> |
+          Shoot: <strong>Spacebar</strong> | Hyperspace: <strong>Shift / S</strong>
+        </div>
+      </div>
+
+      <button id="restart-btn" class="control-button px-6 py-2 rounded-full text-lg shadow-lg">
+        RESTART GAME
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center text-xs pt-1 pb-2 text-cyan-300 opacity-80">
+      © 2025 Developed by <span class="font-bold">AMAN MEHTA</span>
+    </div>
+  </div>
+
+  <!-- Game Logic -->
+  <script type="module" src="game.js"></script>
+</body>
+</html>
